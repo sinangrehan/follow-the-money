@@ -16,9 +16,6 @@ Size: 479503 rows, 64 columns
 
 Notes: It's a comprehenesive dataset by candidate on election funding (breakdowns by individual/PAC contribution, number of contributors), voting outcomes (primary and general), electoral office, and even political ideology. It's from 1979-2024. There's another source of data that I could link it to get more information on the contributors themselves (DIME Individual Donors/PACs Aggregate Data), but that one has substantially more rows.
 
-## Questions
-
-
 ### Data Source 2: FEC Contributions from committees to candidates data
 
 URL: https://www.fec.gov/data/browse-data/?tab=bulk-data
@@ -30,7 +27,7 @@ Size: ~122 million rows, 22 columns
 Notes: It seems like a lot of rows, but each row represents a single entity's (PAC, individual, party comittee, etc.) expenditures on a particular election. I can filter this down to just political action committees. I can also filter it down to just general elections. I think it would be straightforward to write a script to do this for each election cycle.
 
 
-## Questions
+### Questions
 
-1. This data is good, but I know I can get cleaner (and potentially more informative) data from OpenSecrets' bulk data. From my understanding, OpenSecrets takes FEC data, cleans it, and adds its own data on top. I requested access, but they have yet to approve me (I've heard it takes 1-2 business days). If they do give me access, can I switch to using that data instead?
+1. The FEC data is good, but I know I can get cleaner (and potentially more informative) data from OpenSecrets' bulk data. From my understanding, OpenSecrets takes FEC data, cleans it, and adds its own data on top. I requested access, but they have yet to approve me (I've heard it takes 1-2 business days). If they do give me access, can I switch to using that data instead?
 
