@@ -2,7 +2,7 @@
 
 ## Description
 
-I'm going to visualize the campaign financing and it's effect on elections. I'm interested in showing how much money is being spent on elections (both specific ones and in aggregate), what the top donors are and who they donate to, which industries those donors come from, how much candidates receive, and even how each dollar might affect elections (if that isn't too much).
+I'm going to visualize campaign financing and its effect on elections. I'm interested in showing how much money is being spent on elections (both specific ones and in aggregate), what the top donors are and who they donate to, which industries those donors come from, how much candidates receive from individuals and PACs, and even how each dollar might affect elections (if that isn't too much).
 
 ## Data Sources
 
@@ -27,7 +27,7 @@ URL: https://www.fec.gov/data/browse-data/?tab=bulk-data
 (For just the 2023-2024 election cycle)
 Size: ~122 million rows, 22 columns
 
-Notes: It seems like a lot of rows, but each row represents a single entity's (PAC, individual, party comittee, etc.) expenditures on a particular election. I can filter this down to just political action committees. I can also filter it down to just general elections. I don't know how much that would reduce it by, but I think it would be simple to write a script to do this for each election cycle.
+Notes: It seems like a lot of rows, but each row represents a single entity's (PAC, individual, party comittee, etc.) expenditures on a particular election. I can filter this down to just political action committees. I can also filter it down to just general elections. I think it would be straightforward to write a script to do this for each election cycle.
 
 
 ## Questions
