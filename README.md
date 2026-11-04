@@ -6,8 +6,6 @@ Sinan Grehan
 
 The overarching purpose of this project is to visualize how Super PAC spending has impacted federal elections. In particular, this static visualization project attempts to explain the rise of Super PACs, how they spend their money, and which campaigns they support and oppose.
 
-{REQUIRED: an embedded screenshot of your final project}
-
 ## Data Sources
 
 Bonica, Adam. 2024. Database on Ideology, Money in Politics, and Elections: Public version 4.0 dime_recipients_1979_2024.csv. Stanford, CA: Stanford University Libraries. https://data.stanford.edu/dime.
