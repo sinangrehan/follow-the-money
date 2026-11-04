@@ -17,9 +17,8 @@ Federal Election Commission. (2024). Independent expenditures, 2023–2024. Retr
 ![Static Visualization](./static-viz/follow-the-money-infographic.svg)
 
 ## Repository Structure
-
+```text
 follow-the-money
-├── LICENSE
 ├── README.md
 ├── data
 │  ├── dime_recipients_1979_2024.csv
@@ -29,6 +28,8 @@ follow-the-money
 │  └── recipients.ipynb
 │  
 ├── src
+|  ├── follow_the_money
+|  |  └── __init__.py
 │  └── recipients2.ipynb
 │  
 ├── milestones
@@ -44,6 +45,13 @@ follow-the-money
 |     ├── draft7.png
 |     └── draft8.png
 |
-└── static-viz
-   ├── final.pdf
-   └── infographic.svg
+├── static-viz
+|  ├── chart1.pdf
+|  ├── chart2.pdf
+|  ├── chart3.pdf
+|  ├── chart4.pdf
+|  ├── chart5.pdf
+|  ├── chart6.pdf
+|  ├── chart7.pdf
+|  └── follow-the-money-infographic.svg
+```
