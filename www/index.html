@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                background: linear-gradient(to right, #c95b66c4,#eaeaeac4,#5b78c9c4);
+            }
+            h1 {
+                font-family: Georgia;
+                text-align: center;
+                font-size: 300%;
+            }
+            div #sizing_div {
+                max-width: 1000px;
+                margin: 0 auto;
+            }
+            div.selection-box {
+                background-color:#eaeaeac4;
+                width: 50%;
+                justify-self: center;
+                border-radius: 10px;
+                justify-content: space-around;
+                display: flex;
+                gap: 125px;
+                padding: 0.8%;
+            }
+            a#filter {
+                font-size: small;
+            }
+            div.search_dscrip{
+                align-items: center;
+            }
+            div.search_dscrip input {
+                display: block;
+                width: 100%;
+                height: 50%;
+                font-size: 100%;
+            }
+            div.for-against-filter {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.4rem;
+            }
+
+            div.for-against-filter input{
+                display: block;
+            }
+            .checkbox-group {
+                display: flex;
+                gap: 1rem;
+            }
+            /** Styling the checkboxes **/
+            label.checkbox {
+                display: flex;
+                align-items: center;
+                gap: 0.35rem;
+                padding: 0.3rem 0.7rem;
+                border-radius: 999px;
+                border: 2px solid transparent;
+                background: #ffffff99;
+                font-size: 0.85rem;
+                cursor: pointer;
+                user-select: none;
+            }
+            label.checkbox.supportive_checkbox input { 
+                accent-color: #1eef21; 
+            }
+            label.checkbox.oppositional_checkbox input { 
+                accent-color: #ef5c1e; 
+            }
+            label.checkbox.supportive_checkbox:has(input:checked) { 
+                border-color: #1eef21; 
+            }
+            label.checkbox.oppositional_checkbox:has(input:checked)  { 
+                border-color: #ef5c1e; 
+            }
+            .filter-title {
+                font-size: 1.5rem;
+            }
+            /** Styling the paths **/
+            .link {
+            fill: none;
+            stroke: #000;
+            stroke-opacity: .2;
+            }
+            .link:hover {
+            stroke-opacity: .5;
+            }
+            svg #sankey_diagram {
+                width: 100%;
+                height: auto;
+            }
+            #tooltip { 
+                position: absolute; 
+                visibility: hidden; 
+                pointer-events: none; 
+                background: white; 
+                padding: 6px 10px; 
+                border-radius: 6px; 
+                font-size: 0.85rem; 
+            }
+        </style>
+    </head>
+    <body>
+        <h1> Follow The Money</h1>
+        <div id = "sizing_div">
+            <div class = "selection-box">
+            <!-- <a id = "filter">Filters</a>-->
+            <div class = "search_dscrip">
+                <a class = "filter-title">Find a Donor, Super PAC, or Candidate</a>
+                <input type="search" id="site-search" placeholder="e.g. Joe Biden" />
+            </div>
+            <div class = "for-against-filter">
+                <a class = "filter-title"> Super PAC Spending </a>
+                <div class = "checkbox-group">
+                    <label class = "checkbox supportive_checkbox">
+                        <input type="checkbox" id = "show-support" checked>
+                        For Candidate
+                    </label>
+                    <label class = "checkbox oppositional_checkbox">
+                        <input type="checkbox" id = "show-oppose" checked>
+                        Opposing Candidate
+                    </label>
+                </div>
+                
+            </div>
+        </div>
+        <div>
+            <svg viewBox = "0 0 1000 600" id = "sankey_diagram">
+
+            </svg>
+            <div id = "tooltip">
+
+            </div>
+        </div>
+        </div>
+        
+
+        <script type = "module">
+        import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm"
+        import {sankey, sankeyLinkHorizontal, sankeyJustify} from "https://cdn.jsdelivr.net/npm/d3-sankey@0.12/+esm";
+        // Loading data
+        const data = await d3.json("example.json");
+        const DEMOCRAT_COLOR = "#0300c9";
+        const REPUBLICAN_COLOR = "#c90000";
+        const INDEPENDENT_COLOR = "#E69F00"
+
+
+        // Linking data to sankey generator: calculates node position, dimensions, and path width
+        const layout = sankey()
+            .nodeId(d => d.id)
+            .nodeWidth(15)
+            .nodePadding(10)
+            .extent([[100,50], [900, 550]])
+        
+        
+        const graph = layout(structuredClone(data));
+
+        const linkG = d3.select("#sankey_diagram").append("g");
+        const nodeG = d3.select("#sankey_diagram").append("g");
+        const labelG = d3.select("#sankey_diagram").append("g")
+
+        function color_links(d) {
+            if (d.support_or_opp === "support") {
+                return "#1eef2199";
+            }
+            else if (d.support_or_opp === "opposition") {
+                return "#ef5c1e99";
+            }
+            else {
+                return "#000";
+            }
+        }
+
+        function color_nodes(d) {
+            if (d.party === "Democrat") {
+                return DEMOCRAT_COLOR;
+            }
+            else if (d.party === "Republican") {
+                return REPUBLICAN_COLOR;
+            }
+            else if (d.party === "Other") {
+                return INDEPENDENT_COLOR;
+            }
+            else {
+                return "black"
+            }
+        }
+        // Printing nodes first
+        nodeG.selectAll("rect")
+            .data(graph.nodes.filter(d => d.y1 - d.y0 > 10), d=> d.id)
+            .join("rect")
+            .attr("fill", d => color_nodes(d))
+            .attr("x", d => d.x0)
+            .attr("y", d => d.y0)
+            .attr("width", d => d.x1-d.x0)
+            .attr("height", d => d.y1 - d.y0);
+
+        // Then printing links
+        linkG.selectAll("path")
+            .data(graph.links, d => d.source.id + "|" + d.target.id + "|" + d.support_or_opp)
+            .join("path")
+            .attr("d", sankeyLinkHorizontal())
+            .attr("stroke-width", d => d.width)
+            .attr("class", "link")
+            .style("stroke", d => color_links(d));
+
+        // Labels for layers
+        let layer_labels = Array.from(d3.group(graph.nodes, d => d.node_type).keys())
+        let layer_xpos = Array.from(d3.group(graph.nodes, d => d.x0).keys())
+        //layer_xpos = [new Set(layer_xpos)]
+        const label_df = [
+            {"xpos": layer_xpos[0], "label": layer_labels[0]},
+            {"xpos": layer_xpos[1], "label": layer_labels[1]},
+            {"xpos": layer_xpos[2], "label": layer_labels[2]}
+        ];
+
+        // Actual text of labels
+        const labels = d3.select("#sankey_diagram")
+            .append("g")
+            .selectAll("g")
+            .data(label_df)
+            .join("g")
+            .attr("transform", d => `translate(${d.xpos}, 30)`);
+
+        // Adding white rects behind labels
+        labels.append("rect")
+            .attr("x", -50)
+            .attr("y", -16)
+            .attr("width", 100)
+            .attr("height", 22)
+            .attr("rx", 6)
+            .attr("fill", "white");
+
+        // Adding actual text
+        labels.append("text")
+            .attr("text-anchor", "middle")
+            .text(d => d.label);
+
+        labelG.selectAll("text")
+           .data(graph.nodes)
+           .join("text")
+           .attr("x", d => d.x1 + 10)
+           .attr("y", d=> (d.y0+d.y1)/2)
+           .text(d => d.name)
+           .style("fill", "black");
+
+        // Tooltip controls
+        function show_tooltip(event, d) {
+            if (d.node_type) {
+                let label = 0
+                if (d.node_type === "Donor") {
+                    label = "Total Donated";
+                }
+                else if (d.node_type === "Super PAC") {
+                    label = "Total Spent";
+                }
+                else if (d.node_type === "Campaign") {
+                    label = "Total Outside Spending";
+                }
+                d3.select("#tooltip")
+                    .style("visibility", "visible")
+                    .style("left", (event.pageX + 10) + "px")
+                    .style("top",  (event.pageY + 10) + "px")
+                    .html(`<b>${d.name}</b><br>${label}: ${d3.format("$,.0f")(d.value)}<br>District: ${d.office}<br>Party: ${d.party}`);
+            }
+            else {
+                d3.select("#tooltip")
+                    .style("visibility", "visible")
+                    .style("left", (event.pageX + 10) + "px")
+                    .style("top",  (event.pageY + 10) + "px")
+                    .html(`<b>Expenditure Information</b><br>Total Spent: ${d3.format("$,.0f")(d.value)}<br>Total Expenditure Share: ${d.prop_spent_on_exp*100}%<br>Support/Opposition Spending: ${d.support_or_opp}`);
+            }
+        }
+        function hide_tooltip(event, d) {
+            d3.select("#tooltip").style("visibility", "hidden");
+        }
+        function move_tooltip(event, d){
+            d3.select("#tooltip")
+                .style("left", (event.pageX + 10) + "px")
+                .style("top",  (event.pageY + 10) + "px")
+        }
+        // Calling tooltip for nodes
+        nodeG.selectAll("rect").on("mouseover", show_tooltip);
+        nodeG.selectAll("rect").on("mousemove", show_tooltip);
+        nodeG.selectAll("rect").on("mouseout", hide_tooltip);
+
+        // Calling tooltip for links
+        linkG.selectAll("path").on("mouseover", show_tooltip);
+        linkG.selectAll("path").on("mousemove", show_tooltip);
+        linkG.selectAll("path").on("mouseout", hide_tooltip);
+        </script>
+
+    </body>
+</html>

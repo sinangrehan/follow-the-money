@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    { "id": "d:1", "name": "Donor A", "node_type": "Donor", "party": "NA", "office": "NA" },
+    { "id": "d:2", "name": "Donor B", "node_type": "Donor", "party": "NA", "office": "NA" },
+    { "id": "d:3", "name": "Donor C", "node_type": "Donor", "party": "NA", "office": "NA" },
+
+    { "id": "p:1", "name": "Super PAC X", "node_type": "Super PAC", "party": "NA", "office": "NA" },
+    { "id": "p:2", "name": "Super PAC Y", "node_type": "Super PAC", "party": "NA", "office": "NA" },
+
+    { "id": "c:1", "name": "Candidate Z", "node_type": "Campaign", "party": "Democrat", "office": "XXS1" }
+  ],
+  "links": [
+    { "source": "d:1", "target": "p:1", "value": 10000000, "prop_spent_on_exp": 1.0, "support_or_opp": "NA" },
+    { "source": "d:2", "target": "p:1", "value": 6000000,  "prop_spent_on_exp": 0.6, "support_or_opp": "NA" },
+    { "source": "d:2", "target": "p:2", "value": 4000000,  "prop_spent_on_exp": 0.4, "support_or_opp": "NA" },
+    { "source": "d:3", "target": "p:2", "value": 8000000,  "prop_spent_on_exp": 1.0, "support_or_opp": "NA" },
+
+    { "source": "p:1", "target": "c:1", "value": 16000000, "prop_spent_on_exp": 1.0, "support_or_opp": "support" },
+    { "source": "p:2", "target": "c:1", "value": 12000000, "prop_spent_on_exp": 1.0, "support_or_opp": "opposition" }
+  ]
+}
