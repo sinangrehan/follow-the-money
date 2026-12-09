@@ -1,116 +1,34 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <style>
-            body {
-                background: linear-gradient(to right, #c95b66c4,#eaeaeac4,#5b78c9c4);
-            }
-            h1 {
-                font-family: Georgia;
-                text-align: center;
-                font-size: 300%;
-            }
-            div #sizing_div {
-                max-width: 1000px;
-                margin: 0 auto;
-            }
-            div.selection-box {
-                background-color:#eaeaeac4;
-                width: 50%;
-                justify-self: center;
-                border-radius: 10px;
-                justify-content: space-around;
-                display: flex;
-                gap: 125px;
-                padding: 0.8%;
-            }
-            a#filter {
-                font-size: small;
-            }
-            div.search_dscrip{
-                align-items: center;
-            }
-            div.search_dscrip input {
-                display: block;
-                width: 100%;
-                height: 50%;
-                font-size: 100%;
-            }
-            div.for-against-filter {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 0.4rem;
-            }
-
-            div.for-against-filter input{
-                display: block;
-            }
-            .checkbox-group {
-                display: flex;
-                gap: 1rem;
-            }
-            /** Styling the checkboxes **/
-            label.checkbox {
-                display: flex;
-                align-items: center;
-                gap: 0.35rem;
-                padding: 0.3rem 0.7rem;
-                border-radius: 999px;
-                border: 2px solid transparent;
-                background: #ffffff99;
-                font-size: 0.85rem;
-                cursor: pointer;
-                user-select: none;
-            }
-            label.checkbox.supportive_checkbox input { 
-                accent-color: #1eef21; 
-            }
-            label.checkbox.oppositional_checkbox input { 
-                accent-color: #ef5c1e; 
-            }
-            label.checkbox.supportive_checkbox:has(input:checked) { 
-                border-color: #1eef21; 
-            }
-            label.checkbox.oppositional_checkbox:has(input:checked)  { 
-                border-color: #ef5c1e; 
-            }
-            .filter-title {
-                font-size: 1.5rem;
-            }
-            /** Styling the paths **/
-            .link {
-            fill: none;
-            stroke: #000;
-            stroke-opacity: .2;
-            }
-            .link:hover {
-            stroke-opacity: .5;
-            }
-            svg #sankey_diagram {
-                width: 100%;
-                height: auto;
-            }
-            #tooltip { 
-                position: absolute; 
-                visibility: hidden; 
-                pointer-events: none; 
-                background: white; 
-                padding: 6px 10px; 
-                border-radius: 6px; 
-                font-size: 0.85rem; 
-            }
-        </style>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
         <h1> Follow The Money</h1>
+        <div class = "web_descrip">
+            <br><h2 id = "superpac-context"> What are Super PACs:</h2>
+            <br><p> More than ever, federal elections have seen a surge of spending. A significant portion of this spending is not done by campaigns themselves, however.
+                In 2010, the Supreme Court's decision in Citizens United v. FEC struck down limits on 
+                independent spending by corporations and unions. Shortly after, a federal appeals court ruled in SpeechNow.org v. FEC that contributions to groups that only make independent expenditures can't be limited. These expenditures
+                are any election spending made by a group that isn't a political campaign on behalf of or against a political campaign. 
+                The result has been the emergence of Super PACs and Hybrid PACs (henceforth referred to for brevity as Super PACs), which spend vast sums of money
+                advocating for or against candidates. Those Super PACs are showered with money by (often) extremely wealthy donors to advocate for or against
+                candidates who share or don't share their policy goals. In other words, Super PACs allow wealthy donors to circumvent campaign finance regulations that would otherwise cap donations they can make.
+            </p>
+            <br><h2 id = "how-to-use"> How to use this tool: </h2>
+            <br><p> Using data from <a href = https://www.opensecrets.org>OpenSecrets.org</a>, this tool allows users to visualize the flow of money from donors to Super PACs to Campaigns for <strong>2020 federal elections</strong>. 
+                Read the diagram left to right, where each node is a donor, Super PAC, or candidate, and the links correspond to the expenditures made from one to another. The width of a link corresponds to the amount
+                of money spent. Hover over both nodes and links to get more information. Search for prominent donors (e.g. Michael Bloomberg, Miriam Adelson), Super PACs (Senate Majority PAC, Senate Leadership Fund), or campaigns 
+                (Joe Biden, Donald Trump), and you'll be able to trace the path of Super PAC spending.</p>
+        </div>
         <div id = "sizing_div">
             <div class = "selection-box">
-            <!-- <a id = "filter">Filters</a>-->
             <div class = "search_dscrip">
                 <a class = "filter-title">Find a Donor, Super PAC, or Candidate</a>
                 <input type="search" id="site-search" placeholder="e.g. Joe Biden" />
+                <div id = "dropdown"></div>
             </div>
+            <button id="reset-button" type="button">Reset</button>
             <div class = "for-against-filter">
                 <a class = "filter-title"> Super PAC Spending </a>
                 <div class = "checkbox-group">
@@ -120,7 +38,7 @@
                     </label>
                     <label class = "checkbox oppositional_checkbox">
                         <input type="checkbox" id = "show-oppose" checked>
-                        Opposing Candidate
+                        Against Candidate
                     </label>
                 </div>
                 
@@ -130,46 +48,67 @@
             <svg viewBox = "0 0 1000 600" id = "sankey_diagram">
 
             </svg>
-            <div id = "tooltip">
-
-            </div>
+            <div id = "tooltip"></div>
+            
         </div>
+        <footer class="citations">
+        <h2>Sources &amp; Methodology</h2>
+        <p>
+            Data: <a href="https://www.opensecrets.org/open-data" target="_blank" rel="noopener">OpenSecrets.org</a>
+            bulk data, 2020 cycle, used under
+            <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a>.
+            Data has been filtered and aggregated; see Sources &amp; Methodology.
+        </p>
+        <p>
+            Donors shown gave at least $5 million to Super PACs.
+            Super PAC spending is independent expenditures supporting or opposing a candidate.
+        </p>
+        <p>
+            Built with <a href="https://d3js.org" target="_blank" rel="noopener">D3</a>,
+            <a href="https://github.com/d3/d3-sankey" target="_blank" rel="noopener">d3-sankey</a>, and
+            <a href="https://lucaong.github.io/minisearch/" target="_blank" rel="noopener">MiniSearch</a>.
+        </p>
+    </footer>
         </div>
         
 
         <script type = "module">
-        import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm"
-        import {sankey, sankeyLinkHorizontal, sankeyJustify} from "https://cdn.jsdelivr.net/npm/d3-sankey@0.12/+esm";
+        import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+        import {sankey, sankeyLinkHorizontal, sankeyJustify, sankeyLeft} from "https://cdn.jsdelivr.net/npm/d3-sankey@0.12/+esm";
+        import MiniSearch from "https://cdn.jsdelivr.net/npm/minisearch@7.2.0/+esm";
         // Loading data
-        const data = await d3.json("example.json");
+        const data = await d3.json("sankey2020.json");
         const DEMOCRAT_COLOR = "#0300c9";
         const REPUBLICAN_COLOR = "#c90000";
         const INDEPENDENT_COLOR = "#E69F00"
-
+        // Fixed x position for each column, matching the full 3-column layout
+        const COLUMN_X = {"Donor": 100, "Super PAC": 492.5, "Campaign": 885};
 
         // Linking data to sankey generator: calculates node position, dimensions, and path width
         const layout = sankey()
             .nodeId(d => d.id)
             .nodeWidth(15)
             .nodePadding(10)
+            .nodeAlign(sankeyLeft)
             .extent([[100,50], [900, 550]])
-        
-        
+        // Shrinks the gap between nodes when a column has too many nodes to fit
+        function fit_padding(view) {
+            const columns = d3.group(view.nodes, d => d.node_type);
+            const largest = d3.max(columns.values(), nodes => nodes.length) ?? 1;
+            layout.nodePadding(Math.min(10, 150 / largest));
+        }
+        fit_padding(data);
         const graph = layout(structuredClone(data));
-
-        const linkG = d3.select("#sankey_diagram").append("g");
-        const nodeG = d3.select("#sankey_diagram").append("g");
-        const labelG = d3.select("#sankey_diagram").append("g")
 
         function color_links(d) {
             if (d.support_or_opp === "support") {
-                return "#1eef2199";
+                return "#2e9e4f";
             }
             else if (d.support_or_opp === "opposition") {
-                return "#ef5c1e99";
+                return "#e0662b";
             }
             else {
-                return "#000";
+                return "#555";
             }
         }
 
@@ -184,68 +123,9 @@
                 return INDEPENDENT_COLOR;
             }
             else {
-                return "black"
+                return "black";
             }
         }
-        // Printing nodes first
-        nodeG.selectAll("rect")
-            .data(graph.nodes.filter(d => d.y1 - d.y0 > 10), d=> d.id)
-            .join("rect")
-            .attr("fill", d => color_nodes(d))
-            .attr("x", d => d.x0)
-            .attr("y", d => d.y0)
-            .attr("width", d => d.x1-d.x0)
-            .attr("height", d => d.y1 - d.y0);
-
-        // Then printing links
-        linkG.selectAll("path")
-            .data(graph.links, d => d.source.id + "|" + d.target.id + "|" + d.support_or_opp)
-            .join("path")
-            .attr("d", sankeyLinkHorizontal())
-            .attr("stroke-width", d => d.width)
-            .attr("class", "link")
-            .style("stroke", d => color_links(d));
-
-        // Labels for layers
-        let layer_labels = Array.from(d3.group(graph.nodes, d => d.node_type).keys())
-        let layer_xpos = Array.from(d3.group(graph.nodes, d => d.x0).keys())
-        //layer_xpos = [new Set(layer_xpos)]
-        const label_df = [
-            {"xpos": layer_xpos[0], "label": layer_labels[0]},
-            {"xpos": layer_xpos[1], "label": layer_labels[1]},
-            {"xpos": layer_xpos[2], "label": layer_labels[2]}
-        ];
-
-        // Actual text of labels
-        const labels = d3.select("#sankey_diagram")
-            .append("g")
-            .selectAll("g")
-            .data(label_df)
-            .join("g")
-            .attr("transform", d => `translate(${d.xpos}, 30)`);
-
-        // Adding white rects behind labels
-        labels.append("rect")
-            .attr("x", -50)
-            .attr("y", -16)
-            .attr("width", 100)
-            .attr("height", 22)
-            .attr("rx", 6)
-            .attr("fill", "white");
-
-        // Adding actual text
-        labels.append("text")
-            .attr("text-anchor", "middle")
-            .text(d => d.label);
-
-        labelG.selectAll("text")
-           .data(graph.nodes)
-           .join("text")
-           .attr("x", d => d.x1 + 10)
-           .attr("y", d=> (d.y0+d.y1)/2)
-           .text(d => d.name)
-           .style("fill", "black");
-
         // Tooltip controls
         function show_tooltip(event, d) {
             if (d.node_type) {
@@ -281,15 +161,196 @@
                 .style("left", (event.pageX + 10) + "px")
                 .style("top",  (event.pageY + 10) + "px")
         }
-        // Calling tooltip for nodes
-        nodeG.selectAll("rect").on("mouseover", show_tooltip);
-        nodeG.selectAll("rect").on("mousemove", show_tooltip);
-        nodeG.selectAll("rect").on("mouseout", hide_tooltip);
+        const linkG = d3.select("#sankey_diagram").append("g");
+        const nodeG = d3.select("#sankey_diagram").append("g");
+        const labelG = d3.select("#sankey_diagram").append("g");
+        const headG = d3.select("#sankey_diagram").append("g");
+        function render_page(data, graph) {
+            // Snap every node to its type's column, so columns don't move when one is filtered out
+            for (const n of graph.nodes) {
+                n.x0 = COLUMN_X[n.node_type];
+                n.x1 = n.x0 + 15;
+            }
+            // Printing nodes first
+            nodeG.selectAll("rect")
+                .data(graph.nodes, d=> d.id)
+                .join("rect")
+                .attr("fill", d => color_nodes(d))
+                .transition().duration(600)
+                .attr("x", d => d.x0)
+                .attr("y", d => d.y0)
+                .attr("width", d => d.x1-d.x0)
+                .attr("height", d => d.y1 - d.y0);
 
-        // Calling tooltip for links
-        linkG.selectAll("path").on("mouseover", show_tooltip);
-        linkG.selectAll("path").on("mousemove", show_tooltip);
-        linkG.selectAll("path").on("mouseout", hide_tooltip);
+            // Then printing links
+            linkG.selectAll("path")
+                .data(graph.links, d => d.source.id + "|" + d.target.id + "|" + d.support_or_opp)
+                .join("path")
+                .transition().duration(600)
+                .attr("d", sankeyLinkHorizontal())
+                .attr("stroke-width", d => d.width)
+                .attr("class", "link")
+                .style("stroke", d => color_links(d));
+
+            labelG.selectAll("text")
+                .data(graph.nodes.filter(d => d.y1 - d.y0 > 10))
+                .join("text")
+                .transition().duration(600)
+                .attr("x", d => d.node_type === "Campaign" ? d.x0 - 10 : d.x1 + 10)
+                .attr("text-anchor", d => d.node_type === "Campaign" ? "end" : "start")
+                .attr("y", d=> (d.y0+d.y1)/2)
+                .text(d => d.name)
+                .style("fill", "black");
+            // Labels for layers: only the columns present in this view, in left-to-right order
+            headG.selectAll("*").remove();
+            const present = new Set(graph.nodes.map(d => d.node_type));
+            const types = ["Donor", "Super PAC", "Campaign"].filter(t => present.has(t));
+            const label_df = types.map((t, i) => ({
+                xpos: COLUMN_X[t] + 7.5,                            // center of the column
+                label: i < types.length - 1 ? t + " \u2192" : t     // no arrow on the last column
+            }));
+            const labels = headG.selectAll("g")
+                .data(label_df)
+                .join("g")
+                .attr("transform", d => `translate(${d.xpos}, 30)`);
+            // Adding white rects behind labels
+            labels.append("rect")
+                .attr("x", -50)
+                .attr("y", -16)
+                .attr("width", 100)
+                .attr("height", 22)
+                .attr("rx", 6)
+                .attr("fill", "white");
+
+            // Adding actual text
+            labels.append("text")
+                .attr("text-anchor", "middle")
+                .text(d => d.label);
+
+                    // Calling tooltip for nodes
+            nodeG.selectAll("rect").on("mouseover", show_tooltip);
+            nodeG.selectAll("rect").on("mousemove", move_tooltip);
+            nodeG.selectAll("rect").on("mouseout", hide_tooltip);
+
+            // Calling tooltip for links
+            linkG.selectAll("path").on("mouseover", show_tooltip);
+            linkG.selectAll("path").on("mousemove", move_tooltip);
+            linkG.selectAll("path").on("mouseout", hide_tooltip);
+        }
+        
+        
+        render_page(data, graph);
+        
+
+
+        // Search engine (using minisearch)
+        const all_nodes = data["nodes"]
+
+        const search_engine = new MiniSearch({
+            fields: ['name'],
+            storeFields: ['name', 'id']
+        })
+        search_engine.addAll(all_nodes)
+
+        // Functions that updates page after user selection
+        const state = {id: null, showSupport: true, showOppose: true}
+        function build_view(state) {
+            // Showing links based on whether showSupport/oppose is checked 
+            let links = data.links.filter(l =>
+                l.support_or_opp === "NA" ||                          
+                (l.support_or_opp === "support"    && state.showSupport) ||
+                (l.support_or_opp === "opposition" && state.showOppose)
+            );
+            if (state["id"] !== null) {
+                // Changing graph after user's input
+                // Super PAC case
+                if (state["id"].startsWith("p:")) {
+                    const pacs = new Set(links.filter(l => l.source === state["id"]).map(l => l.target));
+                    links = links.filter(l => l.source === state["id"] || l.target === state["id"]);
+                }
+                // Donor case
+                else if (state["id"].startsWith("d:")){
+                    const pacs = new Set(links.filter(l => l.source === state["id"]).map(l => l.target));
+                    links = links.filter(l => l.source === state["id"] || pacs.has(l.source));
+                }
+                // Candidate case
+                else if (state["id"].startsWith("c:")){
+                    const pacs = new Set(links.filter(l => l.target === state["id"]).map(l => l.source));
+                    links = links.filter(l => l.target === state["id"] || pacs.has(l.target));
+                }
+                
+            };
+        
+            // Now with links filtered, filtering nodes based off which links are used
+            const used_links = new Set(links.flatMap(l => [l.source, l.target]));
+            const nodes = data.nodes.filter(n => used_links.has(n.id));
+            return {"nodes": nodes, "links": links};
+        }
+
+        // Function that governs how page updates
+        function update_page(event, d) {
+            if (event.target.className === "dropdown-item") {
+                state["id"] = d.id;
+            }
+            if (event.target.className === "checkbox supportive_checkbox"){
+                state["showSupport"] = Boolean((state["showSupport"] + true) % 2);
+            }
+            if (event.target.className === "checkbox oppositional_checkbox"){
+                state["showSupport"] = Boolean((state["showOppose"] + true) % 2);
+            }
+            const new_data = build_view(state);
+            fit_padding(new_data);
+            const new_graph = layout(structuredClone(new_data));
+            render_page(new_data, new_graph);    
+        }
+        // Function that detects user input in search bar, displays dropdown
+        function watch_searchbar(event) {
+            if (event.target.value.trim().length > 2) {
+                let results = search_engine.search(event.target.value, {prefix: true }).slice(0,4);
+                d3.select("#dropdown")
+                    .style("visibility", "visible")
+                    .selectAll("div")
+                    .data(results, d => d.id)
+                    .join("div")
+                    .attr("class", "dropdown-item")
+                    .text(d => `${d.name}`)
+                    .on("click", update_page);
+            }
+            else {
+                d3.select("#dropdown").style("visibility", "hidden");
+            }
+
+
+        }
+        function watch_checkbox_for(event) {
+            update_page(event);
+        }
+        function watch_checkbox_oppose(event) {
+            update_page(event);
+        }
+        d3.select("#site-search").on("input", watch_searchbar);
+        d3.select("#show-support").on("change", event => {
+            state["showSupport"] = event.target.checked; 
+            update_page(event);
+        });
+        d3.select("#show-oppose").on("change", event => {
+            state["showOppose"] = event.target.checked; 
+            update_page(event);
+        });
+        d3.select("#reset-button").on("click", event => {
+            // reset the state
+            state["id"] = null;
+            state["showSupport"] = true;
+            state["showOppose"] = true;
+
+            // reset the controls so they match the state
+            d3.select("#site-search").property("value", "");
+            d3.select("#show-support").property("checked", true);
+            d3.select("#show-oppose").property("checked", true);
+            d3.select("#dropdown").style("visibility", "hidden");
+
+            update_page(event);
+        });
         </script>
 
     </body>

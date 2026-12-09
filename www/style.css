@@ -1,0 +1,168 @@
+body {
+    background: #e4dfd6;   
+    color: #222;          
+}
+h1 {
+    font-family: Georgia;
+    text-align: center;
+    font-size: 300%;
+}
+div #sizing_div {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+div.selection-box {
+    background-color:#eaeaeac4;
+    width: 50%;
+    justify-self: center;
+    border-radius: 10px;
+    justify-content: space-around;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    padding: 0.8%;
+}
+a#filter {
+    font-size: small;
+}
+/** Styling search bar **/
+div.search_dscrip{
+    align-items: center;
+    position: relative;
+}
+div.search_dscrip input {
+    display: block;
+    width: 100%;
+    height: 50%;
+    font-size: 100%;
+}
+#dropdown {
+    position: absolute; 
+    top: 100%; 
+    left: 0; 
+    width: 100%;
+    background: white;
+    border-radius: 6px; 
+    visibility: hidden;
+    background-color: #dfffe0cc;
+}
+#dropdown div:hover {
+    background-color: #d2d2d2cc;
+    cursor: pointer;
+}
+div.for-against-filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+/** Styling the checkboxes **/
+div.for-against-filter input{
+    display: block;
+}
+.checkbox-group {
+    display: flex;
+    gap: 1rem;
+}
+label.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background: #ffffff99;
+    font-size: 0.85rem;
+    cursor: pointer;
+    user-select: none;
+}
+label.checkbox.supportive_checkbox input { 
+    accent-color: #2e9e4f; 
+}
+label.checkbox.oppositional_checkbox input { 
+    accent-color: #e0662b; 
+}
+label.checkbox.supportive_checkbox:has(input:checked) { 
+    border-color: #2e9e4f; 
+}
+label.checkbox.oppositional_checkbox:has(input:checked)  { 
+    border-color: #e0662b; 
+}
+.filter-title {
+    font-size: 1.5rem;
+}
+/** Styling the paths **/
+.link {
+fill: none;
+stroke: #000;
+stroke-opacity: .2;
+}
+.link:hover {
+stroke-opacity: .5;
+}
+svg #sankey_diagram {
+    width: 100%;
+    height: auto;
+}
+/** Tooltip **/
+#tooltip { 
+    position: absolute; 
+    visibility: hidden; 
+    pointer-events: none; 
+    background: white; 
+    padding: 10px 14px; 
+    border-radius: 6px; 
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+/** Styling introductory text **/
+div.web_descrip {
+    max-width: 750px;          
+    margin: 0 auto 2.5rem;     
+    line-height: 1.5;
+}
+
+div.web_descrip h2 {
+    font-family: Georgia;      
+    font-size: 1.25rem;
+    margin: 1.5rem 0 0.4rem;
+}
+
+div.web_descrip p {
+    margin: 0;
+}
+/** Reset button **/
+#reset-button {
+    align-self: center;
+    padding: 0.4rem 1rem;
+    border: 2px solid #999;
+    border-radius: 999px;
+    background: #ffffff99;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+#reset-button:hover {
+    background: #ffffff;
+    border-color: #555;
+}
+/** Styling footer (citations) **/
+footer.citations {
+    max-width: 750px;
+    margin: 3rem auto 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #c8c2b8;   
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #555;                     
+}
+footer.citations h2 {
+    font-family: Georgia;
+    font-size: 1rem;
+    margin: 0 0 0.5rem;
+}
+footer.citations p {
+    margin: 0 0 0.6rem;
+}
+footer.citations a {
+    color: #3b5b8c;
+}

@@ -1,0 +1,4 @@
+data/
+*.db
+*.db.wal
+.ipynb_checkpoints/
