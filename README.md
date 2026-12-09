@@ -22,7 +22,7 @@ OpenSecrets. "OpenSecrets Bulk Data: 2020 Election Cycle." Data set. Accessed 11
 
 ![Interactive Visualization](interactivevis_screenshot.png)
 
-[Link to interactive visualization]()
+[Link to interactive visualization](https://sinangrehan.github.io/follow-the-money/)
 
 ![Static Visualization](./static-viz/follow-the-money-infographic.svg)
 
